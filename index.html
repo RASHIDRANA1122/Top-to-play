@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Picture Game</title>
+  <style>
+    body { text-align: center; font-family: Arial; background:#f0f0f0; }
+    #game-area { display: flex; flex-wrap: wrap; justify-content: center; margin-top:20px; }
+    .pic {
+      width: 150px; height:150px;
+      margin:10px; border:3px solid #333; border-radius:10px;
+      background-size:cover; background-position:center;
+      cursor:pointer; transition:transform .2s;
+    }
+    .pic:hover { transform:scale(1.1); }
+  </style>
+</head>
+<body>
+  <h1>میرا فوٹو گیم</h1>
+  <p>تصویر پر کلک کریں پوائنٹس حاصل کریں!</p>
+  <div id="score">اسکور: 0</div>
+  <div id="game-area"></div>
+
+  <script>
+    let images = [
+      'FB_IMG_17577457240773807.png',
+      'FB_IMG_17577457240773807.png',
+      'FB_IMG_17577457240773807.png',
+      'FB_IMG_17577457240773807.png'
+    ]; // اپنی تصویریں یہاں ڈالیں
+    let score = 0;
+    let gameArea = document.getElementById('game-area');
+
+    function spawnPics() {
+      gameArea.innerHTML = '';
+      for (let i=0; i<images.length; i++) {
+        let div = document.createElement('div');
+        div.className='pic';
+        div.style.backgroundImage='url('+images[i]+')';
+        div.onclick = function() {
+          score++;
+          document.getElementById('score').innerText='اسکور: '+score;
+        };
+        gameArea.appendChild(div);
+      }
+    }
+
+    spawnPics();
+  </script>
+</body>
+</html>
